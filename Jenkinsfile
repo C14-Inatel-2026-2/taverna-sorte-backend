@@ -11,12 +11,11 @@ pipeline {
 
         stage('Tests') {
             steps {
-                sh 'mvn verify'
+                sh 'mvn verify -DfailIfNoTests=true'
             }
             post {
                 always {
-                    junit allowEmptyResults: true,
-                          testResults: 'target/surefire-reports/*.xml'
+                    junit testResults: 'target/surefire-reports/*.xml'
 
                     publishHTML(target: [
                         reportDir: 'target/site/jacoco',
