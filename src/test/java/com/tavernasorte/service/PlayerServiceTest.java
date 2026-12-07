@@ -57,6 +57,17 @@ class PlayerServiceTest {
     }
 
     @Test
+    void shouldTrimUsernameBeforeSavingPlayer() {
+        when(playerRepository.save(any(Player.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        PlayerResponse response = playerService.create("  Chris Careca  ");
+
+        assertEquals("Chris Careca", response.username());
+        verify(playerRepository).save(argThat(player -> "Chris Careca".equals(player.getUsername())));
+    }
+
+    @Test
     void shouldRejectDanceWhenPlayerIdIsNull() {
         assertThrows(InvalidPlayerException.class, () -> playerService.danceForGnome(null));
 
